@@ -51,6 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/glossary",
     "/faqs",
     "/n8n-vs-zapier",
+    "/claude-code-course",
     "/boring-automations-small-businesses-pay-for",
     "/author/waseem-nasir",
     "/blog",

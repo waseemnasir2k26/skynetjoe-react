@@ -244,6 +244,7 @@ export const FOOTER_COLUMNS = [
       { label: "Digital Products", href: "/digital-products" },
       { label: "FAQs", href: "/faqs" },
       { label: "Glossary", href: "/glossary" },
+      { label: "Free Claude Code Course", href: "/claude-code-course" },
       {
         label: "5 Boring Automations",
         href: "/boring-automations-small-businesses-pay-for",
