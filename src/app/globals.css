@@ -1413,3 +1413,8 @@ code {
   border-radius: 2px;
   margin: 1.75rem 0;
 }
+
+/* Header highlighted nav pill (free course, 2026-12-02) */
+.nav-hi { transition: background-color .16s, color .16s, transform .16s; }
+.nav-hi:hover { background: var(--terracotta) !important; color: var(--cream-3) !important; transform: translateY(-1px); }
+.nav-hi:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 2px; }

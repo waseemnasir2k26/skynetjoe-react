@@ -115,12 +115,34 @@ export default function Header() {
         <nav className="hidden xl:flex items-center" aria-label="Primary">
           {NAV_PRIMARY.map((item) => {
             const active = isActive(item.href);
+            if (item.highlight) {
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="nav-hi mr-2 inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 text-[13px] font-semibold"
+                  style={{
+                    color: "var(--terracotta-aa)",
+                    background:
+                      "color-mix(in srgb, var(--terracotta) 12%, transparent)",
+                    border: "1px solid var(--terracotta)",
+                    borderRadius: 999,
+                  }}
+                  aria-current={active ? "page" : undefined}
+                >
+                  <span aria-hidden="true" className="text-[10px]">
+                    ▶
+                  </span>
+                  {item.label}
+                </Link>
+              );
+            }
             const restColor = active ? "var(--terracotta-aa)" : "var(--ink-2)";
             return (
               <Link
                 key={item.href}
                 href={item.href}
-                className="relative flex items-center px-3.5 py-2 text-[13px] transition-colors"
+                className="relative flex items-center whitespace-nowrap px-3 py-2 text-[13px] transition-colors"
                 style={{ color: restColor, fontWeight: active ? 600 : 500 }}
                 onMouseEnter={(e) =>
                   (e.currentTarget.style.color = "var(--terracotta)")
@@ -242,9 +264,13 @@ export default function Header() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="py-3 text-base font-medium border-b border-white/[0.06]"
+                  className="py-3 text-base font-medium border-b border-white/[0.06] flex items-center gap-2"
                   style={{
-                    color: active ? "var(--terracotta-aa)" : "var(--ink)",
+                    color:
+                      active || item.highlight
+                        ? "var(--terracotta-aa)"
+                        : "var(--ink)",
+                    fontWeight: item.highlight ? 700 : undefined,
                     borderLeft: active
                       ? "3px solid var(--terracotta)"
                       : "3px solid transparent",
@@ -252,7 +278,19 @@ export default function Header() {
                   }}
                   aria-current={active ? "page" : undefined}
                 >
+                  {item.highlight && <span aria-hidden="true">▶</span>}
                   {item.label}
+                  {item.highlight && (
+                    <span
+                      className="rounded-full px-2 py-0.5 text-[10px] font-semibold tracking-wider"
+                      style={{
+                        background:
+                          "color-mix(in srgb, var(--terracotta) 14%, transparent)",
+                      }}
+                    >
+                      FREE
+                    </span>
+                  )}
                 </Link>
               );
             })}

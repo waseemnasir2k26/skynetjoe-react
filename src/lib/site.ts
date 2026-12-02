@@ -81,7 +81,7 @@ export const SITE = {
 } as const;
 
 export type NavSubItem = { label: string; href: string; desc?: string };
-export type NavItem = { label: string; href: string };
+export type NavItem = { label: string; href: string; highlight?: boolean };
 /**
  * Free tools — canonical list mirroring `src/data/tools-registry.ts`
  * (TOOLS_REGISTRY). Consumed by the footer ToolsStrip / tools index.
@@ -104,6 +104,8 @@ export const TOOL_LINKS: NavSubItem[] = TOOLS_REGISTRY.map((t) => ({
  * links from FOOTER_COLUMNS, so removing/adding here never touches the footer.
  */
 export const NAV_PRIMARY: NavItem[] = [
+  // Highlighted pill (Waseem 2026-12-02): the free course gets top billing.
+  { label: "Claude Code Course", href: "/claude-code-course", highlight: true },
   { label: "Services", href: "/services" },
   { label: "Work", href: "/portfolio" },
   { label: "AI Portfolio", href: "/aiportfolio" },
