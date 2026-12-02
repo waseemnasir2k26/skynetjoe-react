@@ -3,6 +3,12 @@
 All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2026.11] - 2026-12-01
+
+- November 2026 maintenance release (2026-12-01): documentation only, no code changes. Last code commit: 2026-11-17.
+- Security: full-history secret scan (gitleaks) found no live secrets; Dependabot alerts and security-update pull requests are now on.
+- Backup: full mirror of the repository verified on 2026-11-30.
+
 ## [2026.10] - 2026-10-12
 
 - October 2026 review of skynetjoe-react, the public Next.js 16 / React 19 / Tailwind v4 rebuild of skynetjoe.com for SkynetLabs; package version bumped 0.2.0 to 0.3.0, documentation and metadata only.
