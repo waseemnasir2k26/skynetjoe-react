@@ -71,7 +71,7 @@ export default function Header() {
       }`}
     >
       <div className="container-x flex items-center justify-between px-4 sm:px-6 py-3.5 gap-2">
-        <Link href="/" className="flex items-center gap-2.5 group">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5 whitespace-nowrap group">
           <span
             aria-hidden="true"
             className="flex items-center justify-center flex-shrink-0"
@@ -112,7 +112,7 @@ export default function Header() {
           </span>
         </Link>
 
-        <nav className="hidden xl:flex items-center" aria-label="Primary">
+        <nav className="hidden min-w-0 xl:flex items-center" aria-label="Primary">
           {NAV_PRIMARY.map((item) => {
             const active = isActive(item.href);
             if (item.highlight) {
@@ -120,7 +120,7 @@ export default function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="nav-hi mr-2 inline-flex items-center gap-1.5 whitespace-nowrap px-3 py-1.5 text-[13px] font-semibold"
+                  className="nav-hi mr-1 inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-1.5 text-[13px] font-semibold"
                   style={{
                     color: "var(--terracotta-aa)",
                     background:
@@ -142,7 +142,7 @@ export default function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="relative flex items-center whitespace-nowrap px-3 py-2 text-[13px] transition-colors"
+                className="relative flex items-center whitespace-nowrap px-2 py-2 text-[13px] transition-colors"
                 style={{ color: restColor, fontWeight: active ? 600 : 500 }}
                 onMouseEnter={(e) =>
                   (e.currentTarget.style.color = "var(--terracotta)")
@@ -154,7 +154,7 @@ export default function Header() {
                 {active && (
                   <span
                     aria-hidden
-                    className="absolute left-3.5 right-3.5 -bottom-0.5 h-[2px]"
+                    className="absolute left-2 right-2 -bottom-0.5 h-[2px]"
                     style={{ background: "var(--terracotta)" }}
                   />
                 )}
@@ -163,9 +163,9 @@ export default function Header() {
           })}
         </nav>
 
-        <div className="hidden xl:flex items-center gap-3">
+        <div className="hidden shrink-0 xl:flex items-center gap-2">
           <span
-            className="h-5 w-px"
+            className="hidden h-5 w-px"
             style={{ background: "var(--border)" }}
             aria-hidden="true"
           />
@@ -174,7 +174,7 @@ export default function Header() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Contact us on WhatsApp, ${WHATSAPP.display}`}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-[13px] font-semibold transition-all hover:-translate-y-0.5"
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap px-2.5 py-2 text-[13px] font-semibold transition-all hover:-translate-y-0.5"
             style={{
               background: "#25D366",
               color: "#0b2e1a",
@@ -189,7 +189,7 @@ export default function Header() {
             >
               <path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z" />
             </svg>
-            {WHATSAPP.label}
+            <span className="sr-only">{WHATSAPP.label}</span>
           </a>
           {/* SECONDARY CTA (2026-09-23): outline, not filled — WhatsApp above
               is the primary action. Border colour carries the affordance; the
@@ -210,7 +210,7 @@ export default function Header() {
               state. /lp/* is exempt — Header returns null there. */}
           <a
             href={NAV_CTA.href}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-[13px] font-semibold transition-all hover:-translate-y-0.5"
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3 py-2 text-[13px] font-semibold transition-all hover:-translate-y-0.5"
             style={{
               background: "transparent",
               color: "var(--terracotta-aa)",
