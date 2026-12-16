@@ -13,3 +13,4 @@
 /privacy-policy
 /blog/n8n-error-workflow-alert-when-automation-fails
 /claude-code-course
+/blog/after-hours-clinic-messages-cost-example

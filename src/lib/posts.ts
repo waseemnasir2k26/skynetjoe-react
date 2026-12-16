@@ -1103,6 +1103,19 @@ export const POSTS: Post[] = [
     tags: ["n8n error workflow", "n8n error trigger", "n8n failed workflow alert", "n8n retry on fail", "workflow monitoring"],
     author: "Waseem Nasir",
   },
+  {
+    slug: "after-hours-clinic-messages-cost-example",
+    title: "What 12 After-Hours Messages Cost a Three-Chair Clinic",
+    seoTitle: "After-Hours Clinic Messages: What They Cost",
+    description:
+      "An example clinic loses about $4,800 a year to patients who message after closing. The math, and the three steps that close the gap: Reply, Book, Hand Over.",
+    publishedAt: "2026-12-16",
+    updatedAt: "2026-12-16",
+    readingTime: 4,
+    category: "operations",
+    tags: ["after-hours patient messages","clinic whatsapp assistant","dental clinic missed messages","clinic appointment booking","front desk handover"],
+    author: "Waseem Nasir",
+  },
 ];
 
 export function getPost(slug: string): Post | undefined {
