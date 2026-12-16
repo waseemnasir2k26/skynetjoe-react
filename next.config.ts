@@ -475,6 +475,9 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // 2026-12-16: video + social posts point at /start. Straight to /contact
+      // (booking page; /discovery-call is itself a 308 to it). Next forwards utm_*.
+      { source: "/start", destination: "/contact", statusCode: 301 as const },
       ...wpRedirects,
       ...killedServiceStateRedirects,
       ...SIMPLIFY_REDIRECTS,
