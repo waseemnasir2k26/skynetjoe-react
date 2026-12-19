@@ -14,3 +14,11 @@
 /blog/n8n-error-workflow-alert-when-automation-fails
 /claude-code-course
 /blog/after-hours-clinic-messages-cost-example
+/blog/clinic-leaks-cost-and-fixes
+/blog/freight-distribution-quote-order-status-costs
+/blog/home-services-missed-jobs-cost
+/blog/online-store-cart-and-chatgpt-leaks
+/blog/real-estate-lead-response-costs
+/blog/salon-gym-restaurant-leaks-cost
+/blog/service-business-lead-leaks-cost
+/blog/villa-hotel-night-enquiries-commission
