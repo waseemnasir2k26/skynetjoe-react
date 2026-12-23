@@ -14,7 +14,7 @@
  *   1. Mojibake — no double-encoded UTF-8 (â€, Ã—, â†) in src/ or content/.
  *   2. Metadata coverage — every public page.tsx exports `metadata` or
  *      `generateMetadata` (lab/noindex pages allowlisted).
- *   3. Required SEO files exist (robots.ts, sitemap.ts, llms.txt, ai.txt, og).
+ *   3. Required SEO files exist (robots.txt/route.ts, sitemap.ts, llms.txt, ai.txt, og).
  * Checks (WARN only):
  *   4. `index: false` outside the allowlist (could be an accidental noindex).
  */
@@ -84,7 +84,7 @@ const META_ALLOWLIST = [];
 // ── 3. Required SEO files exist ──────────────────────────────────────────────
 {
   const required = [
-    "src/app/robots.ts",
+    "src/app/robots.txt/route.ts",
     "src/app/sitemap.ts",
     "public/llms.txt",
     "public/ai.txt",

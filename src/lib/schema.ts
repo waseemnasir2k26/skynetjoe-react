@@ -116,6 +116,8 @@ const organization = {
   // numeric ratings — adding ratingValue/reviewCount would be fabricated.
   founder: { "@id": `${SITE.url}/#person` },
   email: SITE.email,
+  // Same WhatsApp line as the contactPoint; agents look for it on the node itself.
+  telephone: "+6281316077185",
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",

@@ -75,6 +75,8 @@ const securityHeaders = [
   // Report-only CSP — observes violations without blocking. See cspReportOnly
   // comment above for the enforcement path (nonces → rename to enforcing).
   { key: "Content-Security-Policy-Report-Only", value: cspReportOnly },
+  // Points agents at llms.txt (RFC 8288). 2026-12-24
+  { key: "Link", value: '</llms.txt>; rel="alternate"; type="text/plain"; title="llms.txt"' },
 ];
 
 /**
