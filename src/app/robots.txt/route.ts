@@ -13,9 +13,10 @@ const ALLOW = ["/", "/api/llms-feed"];
 
 // Served by a route handler (not src/app/robots.ts) because Next's metadata
 // robots type cannot emit the Content-Signal directive (contentsignals.org).
-// Output is the same text Next generated before, plus that one line in the
-// wildcard group. 2026-12-24.
-const CONTENT_SIGNAL = "search=yes, ai-input=yes, ai-train=yes";
+// Output is the same text Next generated before, plus that one line in every
+// group (a named crawler reads only its own group, RFC 9309). ai-train is left
+// unstated on purpose: that is an owner decision. 2026-12-24.
+const CONTENT_SIGNAL = "search=yes, ai-input=yes";
 
 // Order is kept from the old robots.ts. "*" first, then named crawlers:
 // OpenAI, Anthropic, Perplexity, Google AI, Common Crawl, Microsoft, Apple,
@@ -63,10 +64,13 @@ export const dynamic = "force-static";
 
 export function GET(): Response {
   const body =
-    USER_AGENTS.map((ua) =>
-      group(ua, ua === "*" ? [`Content-Signal: ${CONTENT_SIGNAL}`] : []),
-    ).join("\n") + `\nHost: ${SITE.url}\nSitemap: ${SITE.url}/sitemap.xml\n`;
+    USER_AGENTS.map((ua) => group(ua, [`Content-Signal: ${CONTENT_SIGNAL}`])).join("\n") +
+    `\nHost: ${SITE.url}\nSitemap: ${SITE.url}/sitemap.xml\n`;
   return new Response(body, {
-    headers: { "Content-Type": "text/plain; charset=utf-8" },
+    headers: {
+      "Content-Type": "text/plain; charset=utf-8",
+      // Short cache so a later robots change is not held by the CDN.
+      "Cache-Control": "public, max-age=3600",
+    },
   });
 }
